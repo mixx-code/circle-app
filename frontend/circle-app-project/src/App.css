@@ -1,0 +1,15 @@
+
+body {
+  background-color: #1d1d1d;
+  color: white;
+}
+
+.ini-scroll {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;
+}
+
+.alert-dialog{
+  background-color: #1d1d1d;
+  color: white;
+}
