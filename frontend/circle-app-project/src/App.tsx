@@ -10,6 +10,8 @@ import Threads from './pages/Threads'
 import DetailThread from './pages/DetailThread'
 
 import { AllProvider } from './AllProvider'
+import Profile from './pages/Profile'
+import Follows from './pages/Follows'
 
 function App() {
 
@@ -28,6 +30,8 @@ function App() {
               <Route path='/home' element={<Threads />} />
               <Route path='/home/search' element={<Search />} />
               <Route path='/home/thread/:idThread' element={<DetailThread />} />
+              <Route path='/home/profile' element={<Profile />} />
+              <Route path='/home/follows' element={<Follows />} />
             </Route>
           </Routes>
         </BrowserRouter>

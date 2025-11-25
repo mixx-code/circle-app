@@ -21,7 +21,7 @@ const CardThread = (props: CardThread) => {
     const { likeThread } = useThread()
     const image = props.image
     const pp = props.profile_picture 
-  ? `http://localhost:3000${props.profile_picture}`
+  ? props.profile_picture
   : 'https://placehold.co/70';
 
     const handleBtnReply = () => {
@@ -54,8 +54,8 @@ const CardThread = (props: CardThread) => {
                             {image && (
                                 <div className="m-5">
                                     <img
-                                        className="rounded-2xl max-w-96 h-auto"
-                                        src={`http://localhost:3000${image}`}
+                                        className="rounded-2xl max-h-96 h-auto"
+                                        src={image}
                                         alt="Thread content"
                                         onError={(e) => {
                                             console.error('Gagal memuat gambar:', image);

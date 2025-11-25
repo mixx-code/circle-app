@@ -1,12 +1,15 @@
 import CardThread from "@/components/cardThread";
 import FormThread from "@/components/formThread";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import { useThread } from "@/hooks/useThread";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { useEffect, useRef } from "react";
 
 const Threads = () => {
     const { getThreadLimit, error, loading, threads } = useThread()
+    const { dataProfile } = useAuth()
+    
     const { newThreads, clearNewThreads, isMyThread } = useWebSocket();
 
     // const [visible, setVisible] = useState(false);
@@ -41,7 +44,7 @@ const Threads = () => {
             <h1 className="text-2xl font-bold mt-3 scroll-auto">HOME</h1>
             <div ref={topRef}></div>
             <div ref={topRef}></div>
-            <FormThread image={localStorage.getItem('image_pp')} />
+            <FormThread image={dataProfile?.avatar} />
             <div className="relative">
                 {newThreads.length > 0 && !isMyThread && (
                     <Button

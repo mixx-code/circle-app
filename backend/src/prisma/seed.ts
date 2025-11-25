@@ -1,4 +1,5 @@
 // seed.js
+import { hashPassword } from "../controller/user";
 import { prisma } from "./client"
 
 async function main() {
@@ -9,6 +10,8 @@ async function main() {
     select: { id: true }
   })
 
+  const hashedPassword = await hashPassword('password');
+
   console.log(`Found ${existingUsers.length} existing users`)
 
   // Jika tidak ada users, buat dulu
@@ -17,15 +20,15 @@ async function main() {
     
     const users = await prisma.users.createMany({
       data: [
-        { username: 'user1', full_name: 'User One', email: 'user1@example.com', password: 'hashedpassword1' },
-        { username: 'user2', full_name: 'User Two', email: 'user2@example.com', password: 'hashedpassword2' },
-        { username: 'user3', full_name: 'User Three', email: 'user3@example.com', password: 'hashedpassword3' },
-        { username: 'user4', full_name: 'User Four', email: 'user4@example.com', password: 'hashedpassword4' },
-        { username: 'user5', full_name: 'User Five', email: 'user5@example.com', password: 'hashedpassword5' },
-        { username: 'user6', full_name: 'User Six', email: 'user6@example.com', password: 'hashedpassword6' },
-        { username: 'user7', full_name: 'User Seven', email: 'user7@example.com', password: 'hashedpassword7' },
-        { username: 'user8', full_name: 'User Eight', email: 'user8@example.com', password: 'hashedpassword8' },
-        { username: 'user9', full_name: 'User Nine', email: 'user9@example.com', password: 'hashedpassword9' },
+        { username: 'user1', full_name: 'User One', email: 'user1@example.com', password: hashedPassword },
+        { username: 'user2', full_name: 'User Two', email: 'user2@example.com', password: hashedPassword },
+        { username: 'user3', full_name: 'User Three', email: 'user3@example.com', password: hashedPassword },
+        { username: 'user4', full_name: 'User Four', email: 'user4@example.com', password: hashedPassword },
+        { username: 'user5', full_name: 'User Five', email: 'user5@example.com', password: hashedPassword },
+        { username: 'user6', full_name: 'User Six', email: 'user6@example.com', password: hashedPassword },
+        { username: 'user7', full_name: 'User Seven', email: 'user7@example.com', password: hashedPassword },
+        { username: 'user8', full_name: 'User Eight', email: 'user8@example.com', password: hashedPassword },
+        { username: 'user9', full_name: 'User Nine', email: 'user9@example.com', password: hashedPassword },
       ],
       skipDuplicates: true
     })
@@ -60,7 +63,7 @@ async function main() {
       },
       {
         content: 'Exploring new coffee shops in town. This latte art is amazing! 🎨☕',
-        image: 'https://example.com/latte-art.jpg',
+        image: 'https://placehold.co/600x400?text=gambar+uji+coba',
         number_of_replies: 0,
         created_by: userIds[1],
         updated_by: userIds[1]

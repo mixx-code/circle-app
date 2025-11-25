@@ -8,18 +8,20 @@ interface CardReply {
     username: string
     content: string
     isLiked: boolean
-    profile_picture: string
+    profile_picture: string | null
     created_at: string
 }
 
 const CardReply = (props: CardReply) => {
     const image = props.image
-    const pp = props.profile_picture || 'https://placehold.co/70'
+    const pp = props.profile_picture
+
+    console.log("pp di card reply: ", pp)
 
     return (
         <div className="flex w-full min-h-40 p-5 border-b border-b-white box-border gap-5">
             <div className="flex-1">
-                <img className="rounded-full" src={pp} alt="" />
+                <img className="rounded-full w-[70px] h-[70px]" src={pp ?? undefined} alt={pp ? `${props.full_name}'s profile` : 'profile'} />
             </div>
             <div className="flex-10 flex flex-col justify-between">
                 {/* Area yang bisa diklik untuk navigasi */}
@@ -39,8 +41,8 @@ const CardReply = (props: CardReply) => {
                         {image && (
                             <div className="m-5">
                                 <img
-                                    className="rounded-2xl max-w-full h-auto"
-                                    src={`http://localhost:3000${image}`}
+                                    className="rounded-2xl  max-h-[500px]"
+                                    src={image}
                                     alt="Thread content"
                                     onError={(e) => {
                                         console.error('Gagal memuat gambar:', image);

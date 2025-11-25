@@ -39,11 +39,11 @@ const SideBar = () => {
                     </div>
                     <div className="flex items-center gap-2">
                         <UserRoundPlus size={35} />
-                        <Link className="text-2xl" to='/home'>Follows</Link>
+                        <Link className="text-2xl" to='/home/follows'>Follows</Link>
                     </div>
                     <div className="flex items-center gap-2">
                         <UserRoundPen size={35} />
-                        <Link className="text-2xl" to='/home'>Profile</Link>
+                        <Link className="text-2xl" to='/home/profile'>Profile</Link>
                     </div>
                     <AlertDialog open={openForm} onOpenChange={isOpenForm}>
                         <AlertDialogTrigger asChild>

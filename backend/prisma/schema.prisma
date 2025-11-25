@@ -19,7 +19,7 @@ datasource db {
 
 model Users {
   id                      Int             @default(autoincrement())         @id
-  username                String
+  username                String       @unique
   full_name               String
   email                   String       @unique
   password                String
@@ -57,6 +57,8 @@ model Following {
   update_at               DateTime        @default(now())
   userFollowing           Users         @relation(fields: [following_id],references: [id], name: "following")
   userFollower            Users         @relation(fields: [follower_id],references: [id], name: "follower")
+  @@unique([follower_id, following_id], name: "follower_id_following_id")
+  @@map("following")
 }
 
 //

@@ -47,7 +47,7 @@ export const getRepliesByThread = async (req: Request, res: Response) => {
                     id: reply.user.id,
                     username: reply.user.username,
                     full_name: reply.user.full_name, // atau full_name tergantung kebutuhan
-                    profile_picture: reply.user.photo_profile,
+                    photo_profile: reply.user.photo_profile,
                 },
                 created_at: reply.created_at,
             };
@@ -82,9 +82,15 @@ export const createReply = async (req: Request, res: Response) => {
         let imageReply: string | undefined = undefined;
 
         const file = (req as any).file;
-        if (file && file.filename) {
+        // PRIORITY 1: Gunakan MinIO URL jika berhasil
+        if ((req as any).minioFileUrl) {
+            imageReply = (req as any).minioFileUrl;
+            console.log("✅ Using MinIO URL:", imageReply);
+        }
+        // PRIORITY 2: Fallback ke local file
+        else if (file && file.filename) {
             imageReply = `/uploads/${file.filename}`;
-            console.log("Uploaded image:", imageReply);
+            console.log("⚠️ Using local file:", imageReply);
         }
 
         // Validasi required fields

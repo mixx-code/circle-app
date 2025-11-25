@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react"
 import { useThread } from "@/hooks/useThread"
 
 interface FormThreadProps {
-    image: string | null
+    image: string | undefined | null
     onImageSelect?: (file: File | null) => void
 }
 
@@ -18,7 +18,7 @@ const FormThread = (props: FormThreadProps) => {
     const { createThread, loading } = useThread()
 
     const pp = props.image 
-  ? `http://localhost:3000${props.image}`
+  ? props.image
   : 'https://placehold.co/70';
 
   console.log("ini pp: ", pp)

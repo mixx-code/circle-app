@@ -3,14 +3,17 @@ import CardThread from "@/components/cardThread";
 import FormReply from "@/components/formReply";
 // import FormThread from "@/components/formThread";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import { useReply } from "@/hooks/useReply";
 import { useThread } from "@/hooks/useThread";
 import { useWebSocket } from "@/hooks/useWebSocket";
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 const DetailThread = () => {
     const { getThreadById, error, loading, thread } = useThread()
+    const { dataProfile } = useAuth()
     const { newThreads, clearNewThreads, isMyThread } = useWebSocket();
     const { getReplyByIdThread, replies, open } = useReply()
     const { idThread } = useParams();
@@ -28,6 +31,8 @@ const DetailThread = () => {
             getReplyByIdThread(Number(idThread)); // Langsung pass string, tidak perlu Number()
         }
     }, [getReplyByIdThread, idThread]);
+
+    console.log("thread detail: ", thread)
 
     console.log("replies: ", replies)
 
@@ -71,7 +76,10 @@ const DetailThread = () => {
 
     return (
         <div className="container mx-auto  py-6 w-full">
-            <h1 className="text-2xl font-bold mt-3 scroll-auto">Thread/@{thread.user.username}</h1>
+            <div className="flex items-center gap-4">
+                <Link to="/home" className="text-white hover:underline"><ArrowLeft size={35} /></Link>
+                <h1 className="text-2xl font-bold scroll-auto">Thread/@{thread.user.username}</h1>
+            </div>
             <div ref={topRef}></div>
 
             {/* Tombol new threads dari WebSocket */}
@@ -104,7 +112,7 @@ const DetailThread = () => {
                 />
             </div>
             {open && (
-                <FormReply image="https://placehold.co/70" threadId={Number(idThread)} />
+                <FormReply image={dataProfile?.avatar ? dataProfile.avatar : "https://placehold.co/70"} threadId={Number(idThread)} />
             )}
 
             {Number(replies.length) === 0 && (<p>Belum ada yang reply</p>)}
@@ -121,7 +129,7 @@ const DetailThread = () => {
                                 content={reply.content}
                                 full_name={reply.user?.full_name || "Unknown User"}
                                 image={reply.image}
-                                profile_picture={reply.user?.photo_profile || ""}
+                                profile_picture={reply.user?.photo_profile || null}
                                 username={reply.user?.username || "unknown"}
                                 isLiked={false}
                                 created_at={reply.created_at}
